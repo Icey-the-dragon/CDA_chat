@@ -58,7 +58,8 @@ if ! grep -q 'VMState="running"' <<<"$STATE"; then
   "$VBOX" modifyvm "$VM" --natpf1 delete app >/dev/null 2>&1 || true
   "$VBOX" modifyvm "$VM" --natpf1 "app,tcp,127.0.0.1,$PORT,,30080"
   echo "Arrancando VM ..."
-  if [ "${HEADLESS:-0}" = "1" ] || ! command -v xdg-open >/dev/null 2>&1; then
+  if [ "${HEADLESS:-0}" = "1" ] || [ "${1:-}" = "--headless" ] || \
+     ! command -v xdg-open >/dev/null 2>&1; then
     "$VBOX" startvm "$VM" --type headless
   else
     "$VBOX" startvm "$VM" --type gui

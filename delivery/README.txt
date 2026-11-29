@@ -7,6 +7,11 @@ Requisito: VirtualBox 7 en Windows. Nada mas.
 3) Espera 2-3 minutos. Se abre la VM y el navegador en la URL que indica
    la ventana (normalmente http://127.0.0.1:8080/).
 
+Opcion: para dejar la VM en segundo plano (sin ventana), anade --headless:
+   start.bat --headless     (Windows)
+   ./start.sh --headless    (Linux)
+Tambien funciona definiendo la variable HEADLESS=1. El navegador se abre igual.
+
 Dentro ya esta todo instalado y configurado: swap desactivada, Flannel,
 cluster kubeadm con 1 master + 2 workers, la aplicacion y el HPA.
 No hace falta Internet ni Docker en el host.

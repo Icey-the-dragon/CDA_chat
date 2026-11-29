@@ -4,6 +4,9 @@ set "VM=CDA-Kubeadm-VM"
 set "OVA=%~dp0cda-kubeadm.ova"
 set "VBOX=C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 if not exist "%VBOX%" set "VBOX=VBoxManage.exe"
+set "VMTYPE=gui"
+if /i "%HEADLESS%"=="1" set "VMTYPE=headless"
+if /i "%~1"=="--headless" set "VMTYPE=headless"
 
 call :choose_port || goto :fail
 
@@ -21,7 +24,7 @@ if "%RUNNING%"=="0" (
   "%VBOX%" modifyvm "%VM%" --natpf1 delete app >nul 2>nul
   "%VBOX%" modifyvm "%VM%" --natpf1 "app,tcp,127.0.0.1,%PORT%,,30080" >nul || goto :fail
   echo Starting VM ...
-  "%VBOX%" startvm "%VM%" --type gui || goto :fail
+  "%VBOX%" startvm "%VM%" --type %VMTYPE% || goto :fail
 )
 
 echo Waiting for http://127.0.0.1:%PORT%/ ...
