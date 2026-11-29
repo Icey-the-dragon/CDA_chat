@@ -40,6 +40,14 @@ systemctl mask systemd-networkd-wait-online.service >/dev/null 2>&1 || true
 # generated now and takes effect on the next boot (after the OVA is imported).
 netplan generate || true
 
+# The Vagrant box disables password SSH. OpenSSH keeps the FIRST value it
+# reads, so patch the cloud-init file instead of adding a later override.
+sed -i 's/^PasswordAuthentication no/PasswordAuthentication yes/' \
+  /etc/ssh/sshd_config.d/60-cloudimg-settings.conf 2>/dev/null || true
+grep -q '^PasswordAuthentication yes' /etc/ssh/sshd_config.d/*.conf 2>/dev/null || \
+  echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config
+systemctl restart ssh >/dev/null 2>&1 || systemctl restart sshd >/dev/null 2>&1 || true
+
 echo "==> Docker"
 apt-get update -qq
 apt-get install -y -qq docker.io >/dev/null

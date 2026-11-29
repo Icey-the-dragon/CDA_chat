@@ -17,8 +17,10 @@ Dentro ya esta todo instalado y configurado: swap desactivada, Flannel,
 cluster kubeadm con 1 master + 2 workers, la aplicacion y el HPA.
 No hace falta Internet ni Docker en el host.
 
-Dentro de la VM: usuario vagrant, contrasena vagrant. El atajo "k" equivale
-a "sudo docker exec cda-master kubectl".
+Dentro de la VM: usuario vagrant, contrasena vagrant. Puedes entrar por SSH
+desde el host con "ssh vagrant@localhost -p 2222" y esa contrasena, o abrir
+la ventana de la VM (start.bat sin --headless) e iniciar sesion alli.
+El atajo "k" equivale a "sudo docker exec cda-master kubectl".
 
 La propia web incluye una terminal: escribe un comando y pulsa Ejecutar o
 Enter. Los comandos se ejecutan con bash dentro de cda-master. Tambien esta
@@ -26,6 +28,7 @@ el atajo "k", asi que "k get pods" o "k scale deployment/demo --replicas=4"
 funcionan igual que en la VM.
 
 Cuatro comprobaciones (desde una terminal de la VM o desde la web):
+Con nombre de usuario y contraseña "vagrant"
 
 1) Balanceo: abre la web y pulsa "Pedir otra"; el pod cambia.
    Desde la terminal de la web: bench-run
