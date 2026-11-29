@@ -20,9 +20,10 @@ No hace falta Internet ni Docker en el host.
 Dentro de la VM: usuario vagrant, contrasena vagrant. El atajo "k" equivale
 a "sudo docker exec cda-master kubectl".
 
-La propia web incluye una terminal: escribe un comando (por ejemplo
-"kubectl get pods") y pulsa Ejecutar o Enter. Los comandos se ejecutan con
-bash dentro de cda-master, igual que con el atajo "k".
+La propia web incluye una terminal: escribe un comando y pulsa Ejecutar o
+Enter. Los comandos se ejecutan con bash dentro de cda-master. Tambien esta
+el atajo "k", asi que "k get pods" o "k scale deployment/demo --replicas=4"
+funcionan igual que en la VM.
 
 Cuatro comprobaciones (desde una terminal de la VM o desde la web):
 

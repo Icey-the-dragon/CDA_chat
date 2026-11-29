@@ -130,12 +130,14 @@ docker exec "$MASTER" kubectl apply -f /tmp/metrics-server.yaml >/dev/null
 docker exec "$MASTER" kubectl -n kube-system rollout status deploy/metrics-server --timeout=300s >/dev/null
 docker exec "$MASTER" kubectl rollout status deploy/demo --timeout=300s >/dev/null
 
-# Tiny helper so the four demos can be run inside the VM with just `k ...`.
+# Tiny helper so the four demos can be run with just `k ...`, both from the
+# VM shell and from the web terminal (which runs bash inside cda-master).
 cat > /usr/local/bin/k <<EOF
 #!/bin/sh
 exec sudo docker exec $MASTER kubectl "\$@"
 EOF
 chmod +x /usr/local/bin/k
+docker exec "$MASTER" bash -c 'printf "#!/bin/sh\nexec kubectl \"\$@\"\n" > /usr/local/bin/k && chmod +x /usr/local/bin/k'
 
 echo "==> Ready"
 docker exec "$MASTER" kubectl get nodes -o wide
