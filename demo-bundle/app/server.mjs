@@ -9,6 +9,9 @@ const POD = process.env.POD_NAME || os.hostname();
 const NODE = process.env.NODE_NAME || os.hostname();
 const SLOW_MS = Number(process.env.SLOW_MS || 300);
 const STARTED = new Date().toISOString();
+const DOCKER_SOCK = process.env.DOCKER_SOCK || '/var/run/docker.sock';
+const MASTER = process.env.KUBE_MASTER || 'cda-master';
+const EXEC_TIMEOUT_MS = Number(process.env.EXEC_TIMEOUT_MS || 15000);
 
 let ownRequests = 0;
 
@@ -33,6 +36,49 @@ async function burnCpu(ms) {
 function json(res, value, status = 200) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(value));
+}
+
+// Minimal Docker Engine client over the mounted socket. It lets the web
+// terminal run the same commands as the VM's `k` shortcut (kubectl included)
+// without adding any dependency to the image.
+function dockerApi(method, path, body) {
+  return new Promise((resolve, reject) => {
+    const payload = body == null ? null : JSON.stringify(body);
+    const req = http.request({
+      socketPath: DOCKER_SOCK,
+      method,
+      path,
+      headers: payload
+        ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) }
+        : undefined,
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
+      res.on('end', () => {
+        const buf = Buffer.concat(chunks);
+        if (res.statusCode >= 400) {
+          reject(new Error(buf.toString('utf8').slice(0, 400) || `Docker ${res.statusCode}`));
+        } else {
+          resolve(buf);
+        }
+      });
+    });
+    req.setTimeout(EXEC_TIMEOUT_MS, () => req.destroy(new Error('Tiempo de espera agotado')));
+    req.on('error', reject);
+    if (payload) req.write(payload);
+    req.end();
+  });
+}
+
+async function runCommand(cmd) {
+  const created = JSON.parse((await dockerApi('POST', `/containers/${encodeURIComponent(MASTER)}/exec`, {
+    AttachStdout: true,
+    AttachStderr: true,
+    Tty: true,
+    Cmd: ['bash', '-lc', cmd],
+  })).toString('utf8'));
+  const out = await dockerApi('POST', `/exec/${created.Id}/start`, { Detach: false, Tty: true });
+  return out.toString('utf8').slice(0, 20000);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -60,6 +106,21 @@ const server = http.createServer(async (req, res) => {
 
   if (url.pathname === '/api/stats') {
     json(res, { pod: POD, node: NODE, requests: ownRequests, startedAt: STARTED });
+    return;
+  }
+
+  // Web terminal: commands run as root inside the cda-master container.
+  if (url.pathname === '/api/exec') {
+    const cmd = (url.searchParams.get('cmd') || '').trim();
+    if (!cmd || cmd.length > 500) {
+      json(res, { ok: false, error: 'Comando vacío o demasiado largo' }, 400);
+      return;
+    }
+    try {
+      json(res, { ok: true, cmd, output: await runCommand(cmd) });
+    } catch (error) {
+      json(res, { ok: false, cmd, error: String(error.message || error) });
+    }
     return;
   }
 

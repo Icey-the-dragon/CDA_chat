@@ -4,8 +4,9 @@ Requisito: VirtualBox 7 en Windows. Nada mas.
 
 1) Copia esta carpeta al PC del profesor.
 2) Ejecuta start.bat (Windows) o start.sh (Linux: ./start.sh).
-3) Espera 2-3 minutos. Se abre la VM y el navegador en la URL que indica
-   la ventana (normalmente http://127.0.0.1:8080/).
+3) Espera 3-6 minutos (según lo rápido que arranque VirtualBox en tu PC).
+   Se abre la VM y el navegador en la URL que indica la ventana
+   (normalmente http://127.0.0.1:8080/).
 
 Opcion: para dejar la VM en segundo plano (sin ventana), anade --headless:
    start.bat --headless     (Windows)
@@ -19,7 +20,11 @@ No hace falta Internet ni Docker en el host.
 Dentro de la VM: usuario vagrant, contrasena vagrant. El atajo "k" equivale
 a "sudo docker exec cda-master kubectl".
 
-Cuatro comprobaciones (desde una terminal de la VM):
+La propia web incluye una terminal: escribe un comando (por ejemplo
+"kubectl get pods") y pulsa Ejecutar o Enter. Los comandos se ejecutan con
+bash dentro de cda-master, igual que con el atajo "k".
+
+Cuatro comprobaciones (desde una terminal de la VM o desde la web):
 
 1) Balanceo: abre la web y pulsa "Pedir otra"; el pod cambia.
    sudo docker exec cda-master sh /tmp/bench-run.sh

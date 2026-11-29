@@ -84,7 +84,7 @@ PY
   fi
 }
 
-for _ in $(seq 1 180); do
+for _ in $(seq 1 300); do
   if http_ok; then
     break
   fi

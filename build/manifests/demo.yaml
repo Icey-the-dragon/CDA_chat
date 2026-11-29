@@ -32,6 +32,11 @@ spec:
                   fieldPath: spec.nodeName
             - name: SLOW_MS
               value: "300"
+          # The web terminal talks to the host Docker Engine to run commands
+          # inside cda-master (the same place as the VM's `k` shortcut).
+          volumeMounts:
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
           resources:
             # A CPU request is required for the HPA percentage. No CPU limit:
             # throttling would distort the load-balancing timing comparison.
@@ -46,6 +51,11 @@ spec:
               port: http
             initialDelaySeconds: 1
             periodSeconds: 2
+      volumes:
+        - name: docker-sock
+          hostPath:
+            path: /docker.sock
+            type: Socket
       affinity:
         podAntiAffinity:
           # Preferred, not required: with 2 workers, scaling to 4 must remain

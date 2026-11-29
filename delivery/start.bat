@@ -33,7 +33,7 @@ set /a N=0
 powershell -NoProfile -Command "try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:%PORT%/healthz -TimeoutSec 2).StatusCode } catch { exit 1 }" >nul 2>nul
 if not errorlevel 1 goto :ready
 set /a N+=1
-if %N% GEQ 180 goto :timeout
+if %N% GEQ 300 goto :timeout
 powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500" >nul 2>nul
 goto :wait
 

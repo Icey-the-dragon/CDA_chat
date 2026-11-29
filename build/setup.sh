@@ -59,6 +59,7 @@ start_node() {
   docker run -d --name "$name" --hostname "$name" --restart unless-stopped \
     --privileged --cgroupns=host \
     -v /sys/fs/cgroup:/sys/fs/cgroup:rw -v /lib/modules:/lib/modules:ro \
+    -v /var/run/docker.sock:/docker.sock \
     --tmpfs /run:exec,mode=755 --tmpfs /run/lock:exec,mode=1777 \
     --network "$NET" --ip "$ip" $extra \
     cda-kubeadm-node:latest >/dev/null
