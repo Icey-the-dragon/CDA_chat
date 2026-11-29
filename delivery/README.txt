@@ -28,11 +28,12 @@ funcionan igual que en la VM.
 Cuatro comprobaciones (desde una terminal de la VM o desde la web):
 
 1) Balanceo: abre la web y pulsa "Pedir otra"; el pod cambia.
-   sudo docker exec cda-master sh /tmp/bench-run.sh
+   Desde la terminal de la web: bench-run
+   Desde la VM: bench-run (o sudo docker exec cda-master bench-run)
 
 2) Escalado manual y automatico:
    k scale deployment/demo --replicas=4
-   k apply -f /tmp/load.yaml
+   k apply -f /opt/cda/load.yaml
 
 3) Fallo de un pod:
    k delete pod "$(k get pods -l app=demo -o jsonpath='{.items[0].metadata.name}')"

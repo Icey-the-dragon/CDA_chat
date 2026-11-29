@@ -11,7 +11,7 @@ const SLOW_MS = Number(process.env.SLOW_MS || 300);
 const STARTED = new Date().toISOString();
 const DOCKER_SOCK = process.env.DOCKER_SOCK || '/var/run/docker.sock';
 const MASTER = process.env.KUBE_MASTER || 'cda-master';
-const EXEC_TIMEOUT_MS = Number(process.env.EXEC_TIMEOUT_MS || 15000);
+const EXEC_TIMEOUT_MS = Number(process.env.EXEC_TIMEOUT_MS || 60000);
 
 let ownRequests = 0;
 

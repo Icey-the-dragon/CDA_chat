@@ -120,13 +120,15 @@ for node in "$MASTER" "$W1" "$W2"; do
 done
 
 echo "==> Applying demo and metrics-server"
-docker cp /home/vagrant/manifests/demo.yaml "$MASTER":/tmp/demo.yaml
-docker cp /home/vagrant/manifests/metrics-server.yaml "$MASTER":/tmp/metrics-server.yaml
-docker cp /home/vagrant/bench.mjs "$MASTER":/tmp/bench.mjs
-docker cp /home/vagrant/bench-run.sh "$MASTER":/tmp/bench-run.sh
-docker cp /home/vagrant/load.yaml "$MASTER":/tmp/load.yaml
-docker exec "$MASTER" kubectl apply -f /tmp/demo.yaml >/dev/null
-docker exec "$MASTER" kubectl apply -f /tmp/metrics-server.yaml >/dev/null
+# Do not use /tmp here: systemd-tmpfiles cleans it on every container restart.
+docker exec "$MASTER" mkdir -p /opt/cda
+docker cp /home/vagrant/manifests/demo.yaml "$MASTER":/opt/cda/demo.yaml
+docker cp /home/vagrant/manifests/metrics-server.yaml "$MASTER":/opt/cda/metrics-server.yaml
+docker cp /home/vagrant/bench.mjs "$MASTER":/opt/cda/bench.mjs
+docker cp /home/vagrant/bench-run.sh "$MASTER":/opt/cda/bench-run.sh
+docker cp /home/vagrant/load.yaml "$MASTER":/opt/cda/load.yaml
+docker exec "$MASTER" kubectl apply -f /opt/cda/demo.yaml >/dev/null
+docker exec "$MASTER" kubectl apply -f /opt/cda/metrics-server.yaml >/dev/null
 docker exec "$MASTER" kubectl -n kube-system rollout status deploy/metrics-server --timeout=300s >/dev/null
 docker exec "$MASTER" kubectl rollout status deploy/demo --timeout=300s >/dev/null
 
@@ -137,7 +139,16 @@ cat > /usr/local/bin/k <<EOF
 exec sudo docker exec $MASTER kubectl "\$@"
 EOF
 chmod +x /usr/local/bin/k
-docker exec "$MASTER" bash -c 'printf "#!/bin/sh\nexec kubectl \"\$@\"\n" > /usr/local/bin/k && chmod +x /usr/local/bin/k'
+cat > /usr/local/bin/bench-run <<EOF
+#!/bin/sh
+exec sudo docker exec $MASTER bench-run
+EOF
+chmod +x /usr/local/bin/bench-run
+docker exec "$MASTER" bash -c '
+  printf "#!/bin/sh\nexec kubectl \"\$@\"\n" > /usr/local/bin/k
+  printf "#!/bin/sh\nexec sh /opt/cda/bench-run.sh\n" > /usr/local/bin/bench-run
+  chmod +x /usr/local/bin/k /usr/local/bin/bench-run
+'
 
 echo "==> Ready"
 docker exec "$MASTER" kubectl get nodes -o wide
