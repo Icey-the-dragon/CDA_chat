@@ -1,7 +1,7 @@
 # Build-only VM. The teacher never needs Vagrant: the result is exported as
 # delivery/cda-kubeadm.ova and started with delivery/start.bat.
 Vagrant.configure("2") do |config|
-  config.vm.box = "ubuntu/jammy64"
+  config.vm.box = "debian/bullseye64"
   config.vm.hostname = "cda-kubeadm"
   config.ssh.insert_key = false
   config.vm.boot_timeout = 600
