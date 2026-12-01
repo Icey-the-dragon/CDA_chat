@@ -138,8 +138,10 @@ try {
   Say 'Powering off cleanly'
   & $Vagrant ssh -c 'sudo poweroff' 2>&1 | Out-Null
 
+  # systemd must stop Docker and the three kubeadm node containers, which can
+  # take ~10 minutes on a busy Windows host. Give it a generous window.
   $poweredOff = $false
-  $deadline = (Get-Date).AddMinutes(6)
+  $deadline = (Get-Date).AddMinutes(15)
   while ((Get-Date) -lt $deadline) {
     $state = & $VBox showvminfo $VM --machinereadable 2>$null |
       Select-String 'VMState="poweroff"'
