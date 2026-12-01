@@ -49,6 +49,11 @@ wsl --shutdown
    docker save -o build/images/cda-demo.tar cda-demo:latest
    ```
 
+   En un clone de Git `build/images/` puede no existir (los `.tar` están
+   ignorados). Crearlo antes con `mkdir -p build/images`. Si Vagrant ya
+   intentó aprovisionar sin esos archivos, basta con
+   `vagrant destroy -f && vagrant up` desde `build/`.
+
 2. Crear y aprovisionar la VM:
 
    ```bash

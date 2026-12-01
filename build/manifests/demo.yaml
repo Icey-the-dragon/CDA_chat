@@ -60,6 +60,8 @@ spec:
         podAntiAffinity:
           # Preferred, not required: with 2 workers, scaling to 4 must remain
           # possible (two pods can share a node).
+          # TL;DR makes different *replicas* try and be on different nodes if
+          # possible, but let's them be on the same.
           preferredDuringSchedulingIgnoredDuringExecution:
             - weight: 100
               podAffinityTerm:
