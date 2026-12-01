@@ -27,7 +27,16 @@ Detalles y las cuatro comprobaciones están en `delivery/README.txt`.
 ## Recrearlo (PC de construcción)
 
 Requisitos en el PC que construye: Docker, Vagrant, VirtualBox y la box
-`ubuntu/jammy64` ya cacheada.
+`ubuntu/jammy64` ya cacheada (`vagrant box add ubuntu/jammy64`).
+
+En Windows, antes de `vagrant up`, cierra Docker Desktop y WSL2 para que
+VirtualBox no caiga en el modo Hyper-V (el Vagrantfile ya usa
+`--paravirtprovider legacy`, pero así el arranque es mucho más rápido):
+
+```powershell
+Get-Process 'Docker Desktop',com.docker.backend -ErrorAction SilentlyContinue | Stop-Process -Force
+wsl --shutdown
+```
 
 1. Si faltan las imágenes (están ignoradas por Git), generarlas:
 
@@ -57,10 +66,10 @@ Requisitos en el PC que construye: Docker, Vagrant, VirtualBox y la box
    vagrant ssh -c "curl -s http://127.0.0.1:30080/healthz; echo; sudo poweroff"
    ```
 
-4. Exportar el OVA:
+4. Exportar el OVA (conserva la regla NAT `ssh`: permite entrar por
+   `ssh vagrant@localhost -p 2222` con contraseña `vagrant`):
 
    ```bash
-   VBoxManage modifyvm CDA-Kubeadm-VM --natpf1 delete ssh
    VBoxManage export CDA-Kubeadm-VM \
      -o ../delivery/cda-kubeadm.ova --ovf20
    VBoxManage unregistervm CDA-Kubeadm-VM --delete
