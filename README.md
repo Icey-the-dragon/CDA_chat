@@ -38,6 +38,12 @@ Get-Process 'Docker Desktop',com.docker.backend -ErrorAction SilentlyContinue | 
 wsl --shutdown
 ```
 
+En Windows todo lo siguiente se puede hacer de una vez con:
+
+```powershell
+.\build-windows.ps1              # añade -NoTest para saltar la prueba final
+```
+
 1. Si faltan las imágenes (están ignoradas por Git), generarlas:
 
    ```bash
