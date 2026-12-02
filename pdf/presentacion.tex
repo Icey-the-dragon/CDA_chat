@@ -1,0 +1,448 @@
+%% =====================================================================
+%%  MEMORIA DEL PROYECTO CDA
+%%  Fuente LaTeX de la presentacion (15 diapositivas, 16:9, 960 x 540 bp).
+%%
+%%  Compilar con:   xelatex presentacion.tex   (dos veces)
+%%  o ejecutar:     .\compilar.ps1
+%%
+%%  Cada diapositiva es una pagina con un tikzpicture en las coordenadas
+%%  del diseno original (1280 x 720 px, 1 px = 0.75 bp). Para cambiar un
+%%  texto basta editar lo que hay dentro de su \node; las opciones del
+%%  nodo (posicion, ancho y tipografia) son la maqueta.
+%%
+%%  Tipografia: Consolas. El diseno es monoespaciado: los espacios usan
+%%  \spaceskip (0.5498 em) y los espacios repetidos se conservan con
+%%  \hspace{0.5498em}. No borres el grupo {{\spaceskip=...}} del nodo.
+%% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[paperwidth=960bp,paperheight=540bp,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=0
+
+\IfFontExistsTF{Consolas}{%
+  \newfontfamily\monofont{Consolas}[BoldFont={Consolas Bold}]%
+}{%
+  \IfFontExistsTF{Menlo}{%
+    \newfontfamily\monofont{Menlo}%
+  }{%
+    \IfFontExistsTF{DejaVu Sans Mono}{%
+      \newfontfamily\monofont{DejaVu Sans Mono}%
+    }{%
+      \newfontfamily\monofont{Latin Modern Mono}%
+    }%
+  }%
+}
+
+\definecolor{COLOR_1C1E1A}{HTML}{1C1E1A}
+\definecolor{COLOR_3EE07F}{HTML}{3EE07F}
+\definecolor{COLOR_D6D1C4}{HTML}{D6D1C4}
+\definecolor{COLOR_EFECE4}{HTML}{EFECE4}
+\begin{document}
+
+% ======================= Diapositiva 1 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_D6D1C4] (O) rectangle ++(1280,720);
+  % Menu bar
+  \fill[fill=COLOR_1C1E1A] ($(O)+(0.00,0.00)$) rectangle ++(1280.00,52.00);
+  % Text 1
+  \node[anchor=base west, align=left, text width=570.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(40.00,31.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{3EE07F}{\raisebox{0pt}[0.9199em][0.251em]{ ≡ }}}}\textcolor[HTML]{EFECE4}{\hspace{0.5498em}\hspace{0.5498em} File\hspace{0.5498em}\hspace{0.5498em} Edit\hspace{0.5498em}\hspace{0.5498em} View\hspace{0.5498em}\hspace{0.5498em} Run\hspace{0.5498em}\hspace{0.5498em} Help}}};
+  % Text 2
+  \node[anchor=base east, align=right, text width=270.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1240.00,31.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{●}\textcolor[HTML]{EFECE4}{ READY}}};
+  % Window shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(136.00,148.00)$) rectangle ++(1040.00,444.00);
+  % Window
+  \fill[fill=COLOR_EFECE4] ($(O)+(120.00,132.00)$) rectangle ++(1040.00,444.00);
+  % Window (borde)
+  \draw[line width=3.00bp, double, double distance=3.00bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(126.00,138.00)$) rectangle ++(1028.00,432.00);
+  % Window
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{26.33bp}\selectfont] at ($(O)+(180.00,200.31)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{\textasciitilde{} \$ ./present}}};
+  % Scrollbar
+  \fill[fill=COLOR_D6D1C4] ($(O)+(1124.00,156.00)$) rectangle ++(18.00,396.00);
+  % Scroll thumb
+  \fill[fill=COLOR_1C1E1A] ($(O)+(1124.00,156.00)$) rectangle ++(18.00,132.00);
+  % [eyebrow]
+  \node[anchor=base, align=center, text width=780.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=12.0}] at ($(O)+(640.00,143.84)$) {{\spaceskip=0.6698em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{MEMORIA DEL PROYECTO CDA}\hspace*{12.00bp}}}}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=712.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{106.88bp}{112.22bp}\selectfont] at ($(O)+(172.00,343.06)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{3EE07F}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{10.69bp}\textbf{CDA}\hspace*{10.69bp}}}}}}};
+  % [subtitle]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{19.12bp}{25.82bp}\selectfont] at ($(O)+(180.00,433.48)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Clúster Kubernetes con kubeadm y demo de escalabilidad}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{26.33bp}\selectfont] at ($(O)+(180.00,533.26)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_1C1E1A] ($(O)+(245.00,510.00)$) rectangle ++(16.00,30.00);
+  % [caption]
+  \node[anchor=base west, align=left, text width=570.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{14.62bp}{19.01bp}\selectfont] at ($(O)+(120.00,651.33)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Nombre}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 2 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % [title]
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,353.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Índice}}}};
+  % Text 1
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(80.00,583.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{↑ ↓ select · ENTER open}}};
+  % Window shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(554.00,124.00)$) rectangle ++(644.00,500.00);
+  % Window
+  \fill[fill=COLOR_D6D1C4] ($(O)+(540.00,110.00)$) rectangle ++(644.00,500.00);
+  % Window (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_D6D1C4, draw=COLOR_1C1E1A] ($(O)+(544.50,114.50)$) rectangle ++(635.00,491.00);
+  % Text 2
+  \node[anchor=base, align=center, text width=483.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=12.0}] at ($(O)+(862.00,119.84)$) {{\spaceskip=0.6698em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{D6D1C4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{MAIN MENU}\hspace*{12.00bp}}}}}}};
+  % Selection
+  \fill[fill=COLOR_3EE07F] ($(O)+(565.00,152.00)$) rectangle ++(594.00,92.00);
+  % Text 3
+  \fill[fill=COLOR_1C1E1A] ($(O)+(589.00,174.00)$) rectangle ++(48.00,48.00);
+  % Text 3
+  \node[anchor=base, align=center, text width=36.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(613.00,205.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{1}}}};
+  % [title] 2
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{19.12bp}{24.86bp}\selectfont] at ($(O)+(663.00,192.27)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Entorno y entregable}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{14.62bp}{19.01bp}\selectfont] at ($(O)+(663.00,225.33)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Qué se entrega y qué hace el script}}};
+  % Text 4
+  \fill[fill=COLOR_1C1E1A] ($(O)+(589.00,282.00)$) rectangle ++(48.00,48.00);
+  % Text 4
+  \node[anchor=base, align=center, text width=36.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(613.00,313.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{D6D1C4}{\textbf{2}}}};
+  % [title] 3
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{19.12bp}{24.86bp}\selectfont] at ($(O)+(663.00,300.27)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Tecnologías}}}};
+  % [body] 2
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{14.62bp}{19.01bp}\selectfont] at ($(O)+(663.00,333.33)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Herramientas, plataforma y demo}}};
+  % Text 5
+  \fill[fill=COLOR_1C1E1A] ($(O)+(589.00,390.00)$) rectangle ++(48.00,48.00);
+  % Text 5
+  \node[anchor=base, align=center, text width=36.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(613.00,421.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{D6D1C4}{\textbf{3}}}};
+  % [title] 4
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{19.12bp}{24.86bp}\selectfont] at ($(O)+(663.00,408.27)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Configuración}}}};
+  % [body] 3
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{14.62bp}{19.01bp}\selectfont] at ($(O)+(663.00,441.33)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Clúster, manifiestos y construcción}}};
+  % Text 6
+  \fill[fill=COLOR_1C1E1A] ($(O)+(589.00,498.00)$) rectangle ++(48.00,48.00);
+  % Text 6
+  \node[anchor=base, align=center, text width=36.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(613.00,529.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{D6D1C4}{\textbf{4}}}};
+  % [title] 5
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{19.12bp}{24.86bp}\selectfont] at ($(O)+(663.00,516.27)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Demostración}}}};
+  % [body] 4
+  \node[anchor=base west, align=left, text width=360.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{14.62bp}{19.01bp}\selectfont] at ($(O)+(663.00,549.33)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Balanceo, escalado y fallos}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 3 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=14.0}] at ($(O)+(80.00,113.84)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{ENTORNO}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{44.89bp}{50.27bp}\selectfont] at ($(O)+(80.00,296.92)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Un único script levanta todo el clúster.}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(80.00,517.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{Un ZIP con la VM cda-kubeadm.ova y los scripts start.sh o start.bat. Eligen puerto, arrancan la VM y abren el navegador.}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{21.94bp}\selectfont] at ($(O)+(80.00,628.81)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_3EE07F] ($(O)+(134.00,610.00)$) rectangle ++(14.00,25.00);
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 4 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_D6D1C4] (O) rectangle ++(1280,720);
+  % [title]
+  \node[anchor=base west, align=left, text width=840.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,126.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Herramientas de construcción}}}};
+  % Window shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(94.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window
+  \fill[fill=COLOR_3EE07F] ($(O)+(80.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_3EE07F, draw=COLOR_1C1E1A] ($(O)+(84.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label]
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(245.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{3EE07F}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{VirtualBox 7}\hspace*{12.00bp}}}}}}};
+  % [title] 2
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(110.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Hipervisor}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(110.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Ejecuta la VM y mapea 127.0.0.1:8080 al puerto 30080 del clúster.}}};
+  % Text 1
+  \fill[fill=COLOR_1C1E1A] ($(O)+(110.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 1
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(145.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{EFECE4}{\textbf{F1}}}};
+  % Window shadow 2
+  \fill[fill=COLOR_1C1E1A] ($(O)+(482.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window 2
+  \fill[fill=COLOR_EFECE4] ($(O)+(468.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window 2 (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(472.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label] 2
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(633.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{Vagrant + Bash}\hspace*{12.00bp}}}}}}};
+  % [title] 3
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(498.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Aprovisionamiento}}}};
+  % [body] 2
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(498.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Crea la VM desde ubuntu/jammy64 y ejecuta setup.sh con los 3 nodos. (solo al hacer una build)}}};
+  % Text 2
+  \fill[fill=COLOR_1C1E1A] ($(O)+(498.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 2
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(533.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{F2}}}};
+  % Window shadow 3
+  \fill[fill=COLOR_1C1E1A] ($(O)+(870.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window 3
+  \fill[fill=COLOR_EFECE4] ($(O)+(856.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window 3 (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(860.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label] 3
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(1021.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{Docker}\hspace*{12.00bp}}}}}}};
+  % [title] 4
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(886.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Imágenes propias}}}};
+  % [body] 3
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(886.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Construye cda-kubeadm-node y cda-demo, guardadas como .tar que luego se cargaran sobre los nodos.}}};
+  % Text 3
+  \fill[fill=COLOR_1C1E1A] ($(O)+(886.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 3
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(921.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{F3}}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 5 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_D6D1C4] (O) rectangle ++(1280,720);
+  % [title]
+  \node[anchor=base west, align=left, text width=840.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,126.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Tecnologías de la plataforma}}}};
+  % Window shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(94.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window
+  \fill[fill=COLOR_3EE07F] ($(O)+(80.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_3EE07F, draw=COLOR_1C1E1A] ($(O)+(84.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label]
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(245.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{3EE07F}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{Kubernetes v1.31}\hspace*{12.00bp}}}}}}};
+  % [title] 2
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(110.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Orquestación}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(110.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{1 control-plane y 2 workers, instalados con kubeadm.}}};
+  % Text 1
+  \fill[fill=COLOR_1C1E1A] ($(O)+(110.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 1
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(145.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{EFECE4}{\textbf{F1}}}};
+  % Window shadow 2
+  \fill[fill=COLOR_1C1E1A] ($(O)+(482.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window 2
+  \fill[fill=COLOR_EFECE4] ($(O)+(468.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window 2 (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(472.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label] 2
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(633.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{Flannel + containerd}\hspace*{12.00bp}}}}}}};
+  % [title] 3
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(498.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Red y runtime}}}};
+  % [body] 2
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(498.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Flannel crea la red de pods 10.244.0.0/16 con VXLAN. containerd ejecuta los pods.}}};
+  % Text 2
+  \fill[fill=COLOR_1C1E1A] ($(O)+(498.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 2
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(533.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{F2}}}};
+  % Window shadow 3
+  \fill[fill=COLOR_1C1E1A] ($(O)+(870.00,220.00)$) rectangle ++(330.00,390.00);
+  % Window 3
+  \fill[fill=COLOR_EFECE4] ($(O)+(856.00,206.00)$) rectangle ++(330.00,390.00);
+  % Window 3 (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(860.50,210.50)$) rectangle ++(321.00,381.00);
+  % [label] 3
+  \node[anchor=base, align=center, text width=247.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=4.0}] at ($(O)+(1021.00,215.84)$) {{\spaceskip=0.5898em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{metrics-server + HPA}\hspace*{12.00bp}}}}}}};
+  % [title] 4
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{20.25bp}{25.31bp}\selectfont] at ($(O)+(886.00,267.64)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Escalado}}}};
+  % [body] 3
+  \node[anchor=base west, align=left, text width=202.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{22.84bp}\selectfont] at ($(O)+(886.00,348.04)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{Expone CPU y memoria. El HPA escala de 2 a 4 réplicas al superar el 50 \%.}}};
+  % Text 3
+  \fill[fill=COLOR_1C1E1A] ($(O)+(886.00,528.00)$) rectangle ++(70.00,40.00);
+  % Text 3
+  \node[anchor=base, align=center, text width=52.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{15.75bp}{20.48bp}\selectfont] at ($(O)+(921.00,554.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{F3}}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 6 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_D6D1C4] (O) rectangle ++(1280,720);
+  % [title]
+  \node[anchor=base west, align=left, text width=840.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,126.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Aplicación de demostración}}}};
+  % Window shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(94.00,200.00)$) rectangle ++(1104.00,424.00);
+  % Window
+  \fill[fill=COLOR_EFECE4] ($(O)+(80.00,186.00)$) rectangle ++(1104.00,424.00);
+  % Window (borde)
+  \draw[line width=2.25bp, double, double distance=2.25bp, double=COLOR_EFECE4, draw=COLOR_1C1E1A] ($(O)+(84.50,190.50)$) rectangle ++(1095.00,415.00);
+  % [eyebrow]
+  \node[anchor=base, align=center, text width=828.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=12.0}] at ($(O)+(632.00,195.84)$) {{\spaceskip=0.6698em\relax \textcolor[HTML]{1C1E1A}{{\setlength{\fboxsep}{0pt}\colorbox[HTML]{EFECE4}{\raisebox{0pt}[0.9199em][0.251em]{\hspace*{12.00bp}\textbf{DEMO}\hspace*{12.00bp}}}}}}};
+  % Scrollbar
+  \fill[fill=COLOR_D6D1C4] ($(O)+(1143.00,207.00)$) rectangle ++(18.00,382.00);
+  % Scroll thumb
+  \fill[fill=COLOR_1C1E1A] ($(O)+(1143.00,207.00)$) rectangle ++(18.00,120.00);
+  % [body]
+  \node[anchor=base west, align=left, text width=702.94bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{21.38bp}{33.13bp}\selectfont] at ($(O)+(174.75,318.90)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Node.js 22 sin dependencias, con /healthz y /api/slow Panel web que muestra el pod que responde Terminal web que ejecuta comandos en cda-master bench.mjs compara acceso directo frente al Service load.yaml genera carga de CPU para activar el HPA}}};
+  % Text 1
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{[6/15]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 7 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % Screen panel
+  \fill[fill=COLOR_1C1E1A] ($(O)+(0.00,0.00)$) rectangle ++(560.00,720.00);
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(80.00,100.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{\textasciitilde{} \$ cat notes.txt}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,529.46)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{kube-flannel.yml: red de pods}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,205.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Se aplica tras kubeadm init y antes de unir los workers. Crea el namespace, la cuenta de servicio y los permisos para leer la subred de cada nodo. Su ConfigMap define la red 10.244.0.0/16 con VXLAN. El DaemonSet corre en todos los nodos, instala la configuración CNI, asigna un /24 a cada nodo y encapsula el tráfico entre ellos. Sin él, los nodos no quedan Ready.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[7/15]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 8 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % Screen panel
+  \fill[fill=COLOR_1C1E1A] ($(O)+(0.00,0.00)$) rectangle ++(560.00,720.00);
+  % Text 1
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(80.00,100.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{\textasciitilde{} \$ cat notes.txt}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,529.46)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{metrics-server.yaml: métricas}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,259.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Se aplica después de Flannel. Incluye permisos RBAC, un Service y un Deployment que recoge CPU y memoria de los kubelets cada 15 s. Lleva --kubelet-insecure-tls, necesario en este clúster anidado. El APIService registra metrics.k8s.io, que usan kubectl top y el HPA.}}};
+  % Text 2
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[8/15]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 9 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % Screen panel
+  \fill[fill=COLOR_1C1E1A] ($(O)+(0.00,0.00)$) rectangle ++(560.00,720.00);
+  % Text 1
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(80.00,100.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{\textasciitilde{} \$ cat notes.txt}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,529.46)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{demo.yaml: aplicación y servicios}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,223.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Deployment demo con 2 réplicas en el puerto 8080, con POD\_NAME, NODE\_NAME y SLOW\_MS=300, y readinessProbe sobre /healthz. Sin límite de CPU, para no falsear el benchmark. Service demo (ClusterIP) para el balanceo interno y demo-nodeport (30080) para acceder desde fuera. El HPA escala de 2 a 4 réplicas con CPU media por encima del 50 \%.}}};
+  % Text 2
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[9/15]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 10 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % [title]
+  \node[anchor=base west, align=left, text width=840.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,126.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{Proceso de construcción}}}};
+  % Track shadow
+  \fill[fill=COLOR_1C1E1A] ($(O)+(88.00,324.00)$) rectangle ++(1102.00,76.00);
+  % Track
+  \fill[fill=COLOR_D6D1C4] ($(O)+(80.00,316.00)$) rectangle ++(1102.00,76.00);
+  % Track (borde)
+  \draw[line width=2.25bp, draw=COLOR_1C1E1A] ($(O)+(81.50,317.50)$) rectangle ++(1099.00,73.00);
+  % [label]
+  \fill[fill=COLOR_3EE07F] ($(O)+(80.00,316.00)$) rectangle ++(262.00,76.00);
+  % [label] (borde)
+  \draw[line width=2.25bp, draw=COLOR_1C1E1A] ($(O)+(81.50,317.50)$) rectangle ++(259.00,73.00);
+  % [label]
+  \node[anchor=base, align=center, text width=192.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(211.00,361.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{PASO 1}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=190.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(84.00,447.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Generar las imágenes con docker build y docker save.}}};
+  % [label] 2
+  \fill[fill=COLOR_EFECE4] ($(O)+(360.00,316.00)$) rectangle ++(262.00,76.00);
+  % [label] 2 (borde)
+  \draw[line width=2.25bp, draw=COLOR_1C1E1A] ($(O)+(361.50,317.50)$) rectangle ++(259.00,73.00);
+  % [label] 2
+  \node[anchor=base, align=center, text width=192.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(491.00,361.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{PASO 2}}}};
+  % [body] 2
+  \node[anchor=base west, align=left, text width=190.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(364.00,447.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Crear y aprovisionar la VM con vagrant up.}}};
+  % [label] 3
+  \fill[fill=COLOR_EFECE4] ($(O)+(640.00,316.00)$) rectangle ++(262.00,76.00);
+  % [label] 3 (borde)
+  \draw[line width=2.25bp, draw=COLOR_1C1E1A] ($(O)+(641.50,317.50)$) rectangle ++(259.00,73.00);
+  % [label] 3
+  \node[anchor=base, align=center, text width=192.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(771.00,361.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{PASO 3}}}};
+  % [body] 3
+  \node[anchor=base west, align=left, text width=190.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(644.00,447.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Apagar limpiamente con sudo poweroff, sin vagrant halt.}}};
+  % [label] 4
+  \fill[fill=COLOR_EFECE4] ($(O)+(920.00,316.00)$) rectangle ++(262.00,76.00);
+  % [label] 4 (borde)
+  \draw[line width=2.25bp, draw=COLOR_1C1E1A] ($(O)+(921.50,317.50)$) rectangle ++(259.00,73.00);
+  % [label] 4
+  \node[anchor=base, align=center, text width=192.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{23.40bp}\selectfont] at ($(O)+(1051.00,361.80)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{\textbf{PASO 4}}}};
+  % [body] 4
+  \node[anchor=base west, align=left, text width=190.50bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(924.00,447.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Exportar el OVA con VBoxManage y probar start.sh o start.bat.}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 11 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=14.0}] at ($(O)+(80.00,113.84)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{DEMOSTRACIÓN}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{44.89bp}{50.27bp}\selectfont] at ($(O)+(80.00,296.92)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comprobación 1: balanceo de carga}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(80.00,517.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{Pulsa «Pedir otra» en la web o ejecuta bench-run. El pod que responde cambia en cada petición.}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{21.94bp}\selectfont] at ($(O)+(80.00,628.81)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_3EE07F] ($(O)+(134.00,610.00)$) rectangle ++(14.00,25.00);
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 12 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=14.0}] at ($(O)+(80.00,113.84)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{DEMOSTRACIÓN}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{44.89bp}{50.27bp}\selectfont] at ($(O)+(80.00,296.92)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comprobación 2: escalado manual y automático}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(80.00,517.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{k scale deployment/demo --replicas=4 y después k apply -f /opt/cda/load.yaml para activar el HPA.}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{21.94bp}\selectfont] at ($(O)+(80.00,628.81)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_3EE07F] ($(O)+(134.00,610.00)$) rectangle ++(14.00,25.00);
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 13 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=14.0}] at ($(O)+(80.00,113.84)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{DEMOSTRACIÓN}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{44.89bp}{50.27bp}\selectfont] at ($(O)+(80.00,330.42)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comprobación 3: fallo de un pod}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(80.00,517.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{Borra un pod con k delete pod y observa con k get pods -l app=demo -w cómo el Deployment crea otro.}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{21.94bp}\selectfont] at ($(O)+(80.00,628.81)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_3EE07F] ($(O)+(134.00,610.00)$) rectangle ++(14.00,25.00);
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 14 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=14.0}] at ($(O)+(80.00,113.84)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{DEMOSTRACIÓN}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{44.89bp}{50.27bp}\selectfont] at ($(O)+(80.00,330.42)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comprobación 4: fallo del master}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=690.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{24.47bp}\selectfont] at ($(O)+(80.00,517.62)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{sudo docker stop cda-master y después sudo docker start cda-master. La web sigue respondiendo desde los workers.}}};
+  % Prompt
+  \node[anchor=base west, align=left, text width=90.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{16.88bp}{21.94bp}\selectfont] at ($(O)+(80.00,628.81)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textasciitilde{} \$}}};
+  % Cursor
+  \fill[fill=COLOR_3EE07F] ($(O)+(134.00,610.00)$) rectangle ++(14.00,25.00);
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 15 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_EFECE4] (O) rectangle ++(1280,720);
+  % Screen panel
+  \fill[fill=COLOR_1C1E1A] ($(O)+(0.00,0.00)$) rectangle ++(560.00,720.00);
+  % Text 1
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(80.00,100.84)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{8C9286}{\textasciitilde{} \$ cat notes.txt}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,629.74)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Conclusiones}}}};
+  % [body]
+  \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,277.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Un único script levanta un clúster de Kubernetes de tres nodos con kubeadm, sin depender de Internet al arrancar. La demo muestra el balanceo, el autoescalado con el HPA, la recuperación de pods y la separación entre master y workers.}}};
+  % Text 2
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[15/15]}}};
+\end{tikzpicture}
+\end{document}

@@ -20,3 +20,5 @@ build/.vagrant/
 .vagrant-kubeadm-docker/
 src/chat-server/public/
 .vagrant-kubeadm-docker/machines/kubeadm-docker-controlplane/docker/action_provision
+*.pdf
+*.zip
