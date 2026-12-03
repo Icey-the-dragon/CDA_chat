@@ -15,7 +15,7 @@ Copiar la carpeta `delivery/` al PC y ejecutar:
 
 El script importa `cda-kubeadm.ova` si hace falta, arranca la VM, espera a
 `http://127.0.0.1:8080/healthz` y abre el navegador. No hacen falta Vagrant,
-Docker, kubectl ni Internet en el PC del profesor.
+Docker, kubectl ni Internet en la maquina host.
 
 La página de la demo tiene estilo plano (sans-serif, sin gradientes) y una
 terminal web: los comandos se ejecutan con `bash` dentro de `cda-master`
