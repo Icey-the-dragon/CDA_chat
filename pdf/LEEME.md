@@ -5,8 +5,9 @@ Archivos incluidos:
 | Archivo | Qué es |
 |---|---|
 | `MEMORIA DEL PROYECTO CDA.pdf` | PDF original exportado de Slides. |
-| `presentacion.tex` | Fuente LaTeX editable de las 15 diapositivas. |
+| `presentacion.tex` | Fuente LaTeX editable de las 23 diapositivas. |
 | `presentacion.pdf` | PDF generado desde `presentacion.tex`. |
+| `capturas/` | Capturas reales del arranque, el panel y las pruebas del clúster. |
 | `compilar.ps1` | Script que compila la presentación con XeLaTeX. |
 | `LEEME.md` | Este documento. |
 
@@ -120,3 +121,11 @@ Mono y Latin Modern Mono, en ese orden. Para usar otra fuente, cambia la línea:
 10. Proceso (pasos 1–4)
 11–14. Demostración (comprobaciones 1–4)
 15. Conclusiones
+16. Arranque con `start.bat`
+17. Panel web en `127.0.0.1:8080`
+18. Nodos `Ready`
+19. Balanceo con el Service `demo`
+20. Autoescalado con el HPA
+21. Self-healing del Deployment
+22. La web sigue con el master caído
+23. Acceso SSH a la VM

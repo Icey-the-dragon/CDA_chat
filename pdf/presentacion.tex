@@ -1,6 +1,6 @@
 %% =====================================================================
 %%  MEMORIA DEL PROYECTO CDA
-%%  Fuente LaTeX de la presentacion (15 diapositivas, 16:9, 960 x 540 bp).
+%%  Fuente LaTeX de la presentacion (23 diapositivas, 16:9, 960 x 540 bp).
 %%
 %%  Compilar con:   xelatex presentacion.tex   (dos veces)
 %%  o ejecutar:     .\compilar.ps1
@@ -19,6 +19,7 @@
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{graphicx}
 \usetikzlibrary{calc}
 
 \pagestyle{empty}
@@ -280,7 +281,7 @@
   % [body]
   \node[anchor=base west, align=left, text width=702.94bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{21.38bp}{33.13bp}\selectfont] at ($(O)+(174.75,318.90)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Node.js 22 sin dependencias, con /healthz y /api/slow Panel web que muestra el pod que responde Terminal web que ejecuta comandos en cda-master bench.mjs compara acceso directo frente al Service load.yaml genera carga de CPU para activar el HPA}}};
   % Text 1
-  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{[6/15]}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3D3E38}{[6/23]}}};
 \end{tikzpicture}\newpage
 % ======================= Diapositiva 7 =======================
 \begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
@@ -293,7 +294,7 @@
   \node[anchor=base west, align=left, text width=315.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{34.20bp}{37.62bp}\selectfont] at ($(O)+(80.00,529.46)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{kube-flannel.yml: red de pods}}}};
   % [body]
   \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,205.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Se aplica tras kubeadm init y antes de unir los workers. Crea el namespace, la cuenta de servicio y los permisos para leer la subred de cada nodo. Su ConfigMap define la red 10.244.0.0/16 con VXLAN. El DaemonSet corre en todos los nodos, instala la configuración CNI, asigna un /24 a cada nodo y encapsula el tráfico entre ellos. Sin él, los nodos no quedan Ready.}}};
-  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[7/15]}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[7/23]}}};
 \end{tikzpicture}\newpage
 % ======================= Diapositiva 8 =======================
 \begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
@@ -308,7 +309,7 @@
   % [body]
   \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,259.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Se aplica después de Flannel. Incluye permisos RBAC, un Service y un Deployment que recoge CPU y memoria de los kubelets cada 15 s. Lleva --kubelet-insecure-tls, necesario en este clúster anidado. El APIService registra metrics.k8s.io, que usan kubectl top y el HPA.}}};
   % Text 2
-  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[8/15]}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[8/23]}}};
 \end{tikzpicture}\newpage
 % ======================= Diapositiva 9 =======================
 \begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
@@ -323,7 +324,7 @@
   % [body]
   \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,223.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Deployment demo con 2 réplicas en el puerto 8080, con POD\_NAME, NODE\_NAME y SLOW\_MS=300, y readinessProbe sobre /healthz. Sin límite de CPU, para no falsear el benchmark. Service demo (ClusterIP) para el balanceo interno y demo-nodeport (30080) para acceder desde fuera. El HPA escala de 2 a 4 réplicas con CPU media por encima del 50 \%.}}};
   % Text 2
-  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[9/15]}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[9/23]}}};
 \end{tikzpicture}\newpage
 % ======================= Diapositiva 10 =======================
 \begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
@@ -443,6 +444,110 @@
   % [body]
   \node[anchor=base west, align=left, text width=420.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{18.00bp}{27.00bp}\selectfont] at ($(O)+(640.00,277.79)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{1C1E1A}{Un único script levanta un clúster de Kubernetes de tres nodos con kubeadm, sin depender de Internet al arrancar. La demo muestra el balanceo, el autoescalado con el HPA, la recuperación de pods y la separación entre master y workers.}}};
   % Text 2
-  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[15/15]}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,667.54)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[15/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 16 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{1. Arrancar con start.bat}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/00-start-bat.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{.\textbackslash{}start.bat --headless}\\\textcolor[HTML]{8C9286}{Resultado: importa el OVA, configura NAT 8080 al puerto 30080 y espera /healthz. La última línea READY - http://127.0.0.1:8080/ confirma que el clúster está listo.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[16/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 17 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{2. Panel web en 127.0.0.1:8080}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/01-web-panel.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{abrir http://127.0.0.1:8080/}\\\textcolor[HTML]{8C9286}{Resultado: el panel consulta /healthz y /api/whoami. Muestra la réplica que responde, el nodo, el número de peticiones, las réplicas detectadas y la latencia media. El terminal integrado ejecuta bash en cda-master.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[17/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 18 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{3. Los tres nodos están Ready}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/02-nodos-ready.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{k get nodes}\\\textcolor[HTML]{8C9286}{Resultado: cda-master es control-plane y cda-worker-1 y cda-worker-2 son workers. Los tres están Ready con Kubernetes v1.31.14. El atajo k ejecuta kubectl dentro de cda-master.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[18/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 19 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{4. Balanceo con el Service demo}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/03-balanceo.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{bench-run}\\\textcolor[HTML]{8C9286}{Resultado: sin balanceo, un pod tardó 1398 ms; con el Service demo, 1085 ms. Las peticiones se reparten entre las réplicas del Deployment y el panel detecta más de una IP de pod.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[19/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 20 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{5. Autoescalado: de 2 a 4 pods}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/04-escalado.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comandos}}\\\textcolor[HTML]{EFECE4}{k apply -f /opt/cda/load.yaml\\k get hpa; k get pods -l app=demo}\\\textcolor[HTML]{8C9286}{Resultado: el Job demo-load sube la CPU, el HPA llega al límite de 4 réplicas y aparecen nuevos pods. Después la carga termina y el HPA reduce de nuevo a 2.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[20/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 21 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{6. Self-healing del Deployment}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/05-selfhealing.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{P=\$(k get pod -l app=demo -o name | head -1)\\k delete \$P; k get pods -l app=demo}\\\textcolor[HTML]{8C9286}{Resultado: Kubernetes borra el pod elegido y el Deployment crea otro en su lugar. La captura muestra el pod viejo eliminado y el nuevo en ContainerCreating.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[21/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 22 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{7. La web sigue con el master caído}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/06-master-caido.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{sudo docker stop cda-master}\\\textcolor[HTML]{8C9286}{Resultado: /healthz sigue devolviendo ok y el panel muestra una réplica en cda-worker-2. El NodePort 30080 se publica desde cda-worker-1; luego se recupera con sudo docker start cda-master.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[22/23]}}};
+\end{tikzpicture}\newpage
+% ======================= Diapositiva 23 =======================
+\begin{tikzpicture}[remember picture, overlay, x=0.75bp, y=-0.75bp]
+  \path (current page.north west) coordinate (O);
+  \fill[fill=COLOR_1C1E1A] (O) rectangle ++(1280,720);
+  \fill[fill=COLOR_EFECE4] ($(O)+(60.00,190.00)$) rectangle ++(730.00,510.00);
+  % [eyebrow]
+  \node[anchor=base west, align=left, text width=600.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont\addfontfeatures{LetterSpace=10.0}] at ($(O)+(80.00,70.00)$) {{\spaceskip=0.6898em\relax \textcolor[HTML]{8C9286}{\textbf{CAPTURA REAL · PC DEL PROFESOR}}}};
+  % [title]
+  \node[anchor=base west, align=left, text width=810.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{32.00bp}{38.40bp}\selectfont] at ($(O)+(80.00,130.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{8. Acceso SSH a la VM}}}};
+  \node[anchor=north west, inner sep=0pt, outer sep=0pt] at ($(O)+(80.00,210.00)$) {\includegraphics[width=525bp,height=367.5bp,keepaspectratio]{capturas/07-ssh.png}};
+  \node[anchor=north west, align=left, text width=335.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{21.00bp}\selectfont] at ($(O)+(800.00,220.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{3EE07F}{\textbf{Comando}}\\\textcolor[HTML]{EFECE4}{ssh vagrant@localhost -p 2222}\\\textcolor[HTML]{8C9286}{Resultado: entra en la VM con la contraseña vagrant. Desde ahí se pueden ejecutar los mismos comandos del clúster y ver los tres contenedores Docker con sudo docker ps.}}};
+  \node[anchor=base east, align=right, text width=120.00bp, inner sep=0pt, outer sep=0pt, font=\monofont\fontsize{13.50bp}{17.55bp}\selectfont] at ($(O)+(1200.00,680.00)$) {{\spaceskip=0.5498em\relax \textcolor[HTML]{67635A}{[23/23]}}};
 \end{tikzpicture}
 \end{document}
